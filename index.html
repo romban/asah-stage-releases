@@ -148,7 +148,7 @@
     set('dlMacArm', find(/Mac-arm64\.dmg$/i));
     set('dlMacIntel', find(/Mac-x64\.dmg$/i));
     set('dlWin', find(/Windows-Setup\.exe$/i));
-    const beta = rel.prerelease || /beta|alpha|rc/i.test(rel.tag_name);
+    const beta = rel.prerelease || /beta|alpha|rc/i.test(rel.tag_name + ' ' + (rel.name || '')) || /^v?0\./.test(rel.tag_name);   // every 0.x version is a beta
     document.getElementById('betaTag').hidden = !beta;
     const date = new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     verText.textContent = 'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + date;
