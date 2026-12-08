@@ -47,13 +47,10 @@
   }
   .dl a:hover { border-color: rgba(255, 255, 255, 0.28); background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)); }
   .dl a:active { transform: scale(0.99); }
-  .dl a.rec { background: linear-gradient(180deg, #F05A5F, #D63B41); border-color: rgba(255, 150, 155, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 20px rgba(229, 72, 77, 0.3); }
   .tag[hidden] { display: none; }
   .dl a .os { font-weight: 700; font-size: 17px; }
   .dl a .sub { font-size: 13px; color: var(--ink2); }
-  .dl a.rec .sub { color: rgba(255, 255, 255, 0.85); }
   .dl a .size { font-size: 12px; color: var(--ink3); }
-  .dl a.rec .size { color: rgba(255, 255, 255, 0.7); }
   .dl a[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
   .note { margin: 16px 0 0; font-size: 14px; color: var(--ink3); }
   .note a, .foot a { color: var(--ink2); }
@@ -152,10 +149,6 @@
     document.getElementById('betaTag').hidden = !beta;
     const date = new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     verText.textContent = 'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + date;
-    // suggest the right download for this computer
-    const ua = navigator.userAgent;
-    const pick = /Windows/i.test(ua) ? 'dlWin' : /Macintosh|Mac OS/i.test(ua) ? 'dlMacArm' : '';
-    if (pick && !document.getElementById(pick).hasAttribute('aria-disabled')) document.getElementById(pick).classList.add('rec');
   } catch (e) {
     verText.innerHTML = 'Could not load the latest version. <a href="https://github.com/romban/asah-stage-releases/releases">See all downloads</a>';
   }
